@@ -1,37 +1,77 @@
 package com.sam.roomdatabase_r.day1_room
 
-import android.util.Log
 import javax.inject.Inject
 import dagger.hilt.android.lifecycle.HiltViewModel
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.emptyFlow
 import kotlinx.coroutines.launch
-import kotlin.random.Random
+import kotlin.time.Clock
 
 @HiltViewModel
 class UserViewModel @Inject constructor(
     private val userRepository: UserRepository
 ): ViewModel() {
-    private val _users = MutableStateFlow<List<User>>(emptyList())
-    val users: StateFlow<List<User>> = _users.asStateFlow()
+//    private val _users = MutableStateFlow<List<User>>(emptyList())
+//    val users: StateFlow<List<User>> = _users.asStateFlow()
+//    val users = userRepository.getAllUsersFlow()
+    val users = emptyFlow<List<User>>()
     fun insertUser(
+        id: Long? = null,
         username: String,
         email: String,
-        fullName: String
+        fullName: String,
+        city: String,
+        aadharId: String
     ) {
         viewModelScope.launch {
-            userRepository.insertUser(username, email, fullName)
+            if (id == null) {
+                val userId = userRepository.insertUser(
+                    username,
+                    email,
+                    fullName,
+                    Address(city)
+                )
+                userRepository.insertAadharCard(AadharCard(id = aadharId, userId = userId))
+            } else {
+                val user = User(
+                    id = id,
+                    username = username,
+                    email = email,
+                    fullName = fullName,
+                    address = Address(city),
+                    createdAt = Clock.System.now()
+                )
+                userRepository.insertUser(user)
+            }
         }
     }
 
-    fun getAllUsers(){
+    fun deleteUser(user: User) {
         viewModelScope.launch {
-            val users = userRepository.getAllUsers()
-            _users.value = users
+            userRepository.deleteUser(user)
         }
     }
+
+    fun insertAadharCard(aadharCard: AadharCard){
+        viewModelScope.launch {
+            userRepository.insertAadharCard(aadharCard)
+
+        }
+    }
+
+
+//    fun insertUser(user: User){
+//        viewModelScope.launch {
+//            userRepository.insertUser(user)
+//        }
+//    }
+
+//    fun getAllUsers(){
+//        viewModelScope.launch {
+//            val users = userRepository.getAllUsers()
+//            _users.value = users
+//        }
+//    }
 
 }

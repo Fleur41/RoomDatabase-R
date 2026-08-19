@@ -1,0 +1,6 @@
+- `[x]` Create `Converters.kt` with `Instant` support
+- `[x]` Register `Converters` in `UserDatabase.kt`
+- `[x]` Clean up `User.kt` (remove unused imports and `@OptIn`)
+- `[x]` Clean up `UserRepository.kt` (remove `@OptIn`)
+- `[x]` Clean up `UserViewModel.kt` (remove `@OptIn`)
+- `[x]` Verify build with `./gradlew :app:kspDebugKotlin`

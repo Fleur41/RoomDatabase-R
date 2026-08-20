@@ -101,22 +101,24 @@ fun UserScreen(
                 },
                 onEditClick = { user ->
                     // Handle edit action
-                    id = user.id
-                    username = user.username
-                    email = user.email
-                    fullName = user.fullName
+                    id = user.user.id
+                    username = user.user.username
+                    email = user.user.email
+                    fullName = user.user.fullName
                     showInsertUserUi = true
                 },
                 onDeleteClick = { user ->
                     // Handle delete action
-                    viewModel.deleteUser(user)
+                    viewModel.deleteUser(user.user)
                 }
             )
             AnimatedVisibility(visible = showInsertUserUi) {
                 HorizontalDivider()
                 Spacer(modifier = Modifier.height(4.dp))
                 InsertUser(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 5.dp),
                     username = username,
                     onUsernameChange = { username = it },
                     email = email,
@@ -159,10 +161,10 @@ fun UserScreen(
 @Composable
 fun UserList(
     modifier: Modifier = Modifier,
-    users: List<User>,
+    users: List<UserAndAadharCard>,
     onInsertUserClick: () -> Unit,
-    onEditClick: (User) -> Unit,
-    onDeleteClick: (User) -> Unit,
+    onEditClick: (UserAndAadharCard) -> Unit,
+    onDeleteClick: (UserAndAadharCard) -> Unit,
 ) {
     LazyColumn(
         modifier = modifier,
@@ -173,14 +175,8 @@ fun UserList(
             UserCard(
                 modifier = Modifier.fillMaxWidth(),
                 user = user,
-                onEditClick = {
-                    // Handle edit action
-                    onEditClick(user)
-                },
-                onDeleteClick = {
-                    // Handle delete action
-                    onDeleteClick(user)
-                }
+                onEditClick = onEditClick,
+                onDeleteClick = onDeleteClick
             )
         }
 
@@ -314,9 +310,9 @@ fun MyTextField(
 @Composable
 fun UserCard(
     modifier: Modifier = Modifier,
-    user: User,
-    onEditClick: (User) -> Unit,
-    onDeleteClick: (User) -> Unit,
+    user: UserAndAadharCard,
+    onEditClick: (UserAndAadharCard) -> Unit,
+    onDeleteClick: (UserAndAadharCard) -> Unit,
 ) {
     Card(
         modifier = modifier,
@@ -333,12 +329,13 @@ fun UserCard(
             Column(
                 modifier = Modifier.weight(1f),
                 verticalArrangement = Arrangement.spacedBy(8.dp)
-            ) { val createdAt = user.createdAt
-                Text(text = "User Id: ${user.id}")
-                Text(text = "Username: ${user.username}")
-                Text(text = "Username: ${user.address.city}")
-                Text(text = "CreatedAt: ${user.createdAt}")
+            ) { val createdAt = user.user.createdAt
+                Text(text = "User Id: ${user.user.id}")
+                Text(text = "Username: ${user.user.username}")
+                Text(text = "Username: ${user.user.address.city}")
+                Text(text = "CreatedAt: ${user.user.createdAt}")
                 Log.d("TAG", "createdAt: $createdAt ")
+                Text(text = "Aadhar id: ${user.aadharCard?.id}")
             }
 
             // 3. The Icon section: Use a Row to put them side-by-side

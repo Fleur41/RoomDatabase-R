@@ -52,5 +52,9 @@ class UserRepository @Inject constructor(
     suspend fun insertAadharCard(aadharCard: AadharCard){
         return userDatabase.aadharCardDao.upsertAadharCard(aadharCard)
     }
+
+    fun getAllUsersWithAadharCard(): Flow<List<UserAndAadharCard>>{
+        return userDatabase.userDao.getAllUsersWithAadharCard()
+    }
 }
 

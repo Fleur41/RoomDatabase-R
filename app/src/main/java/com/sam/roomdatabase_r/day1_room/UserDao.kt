@@ -26,5 +26,9 @@ interface UserDao {
 
     @Query("DELETE FROM user WHERE id = :userId")
     suspend fun deleteUser(userId: Long): Int
+
+    @Query("SELECT * FROM user")
+    fun getAllUsersWithAadharCard(): Flow<List<UserAndAadharCard>>
+
 }
 

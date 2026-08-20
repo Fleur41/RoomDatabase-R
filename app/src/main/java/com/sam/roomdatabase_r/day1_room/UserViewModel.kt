@@ -15,7 +15,7 @@ class UserViewModel @Inject constructor(
 //    private val _users = MutableStateFlow<List<User>>(emptyList())
 //    val users: StateFlow<List<User>> = _users.asStateFlow()
 //    val users = userRepository.getAllUsersFlow()
-    val users = emptyFlow<List<User>>()
+    val users = userRepository.getAllUsersWithAadharCard()
     fun insertUser(
         id: Long? = null,
         username: String,
@@ -57,6 +57,12 @@ class UserViewModel @Inject constructor(
         viewModelScope.launch {
             userRepository.insertAadharCard(aadharCard)
 
+        }
+    }
+
+    fun getAllUsersWithAadharCard(){
+        viewModelScope.launch {
+            userRepository.getAllUsersWithAadharCard()
         }
     }
 

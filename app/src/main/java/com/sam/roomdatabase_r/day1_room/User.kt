@@ -23,7 +23,3 @@ data class Address(
     val city: String
 )
 
-//@Entity
-//data class Order(
-//    val orderId: String
-//)
